@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import localFont from "next/font/local"
+import Navbar from "@/components/navbar";
+import Footer from "@/components/footer";
 
 const clashGrotesk = localFont({
   src: [
@@ -63,9 +65,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${clashGrotesk.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${clashGrotesk.variable} antialiased bg-black font-clash`}
       >
+        <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );
